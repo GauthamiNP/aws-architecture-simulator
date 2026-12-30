@@ -1,0 +1,655 @@
+{
+ "source": "AWS Price List (public bulk files), on-demand rates in USD",
+ "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws",
+ "retrieved": "2026-12-30",
+ "published": {
+  "AWSDataTransfer": "2026-12-16",
+  "AWSELB": "2026-12-10",
+  "AmazonEC2": "2026-12-29",
+  "AmazonRDS": "2026-12-18",
+  "AmazonS3": "2026-12-14",
+  "AmazonVPC": "2026-12-14"
+ },
+ "free_egress_gb": 100,
+ "regions": {
+  "us-east-1": {
+   "label": "US East (N. Virginia)",
+   "rates": {
+    "nat_gb": 0.045,
+    "ebs_gp3_gb_month": 0.08,
+    "nat_hour": 0.045,
+    "rds_gp3_mysql_multi": 0.23,
+    "rds_gp3_mysql_single": 0.115,
+    "rds_gp3_postgres_multi": 0.23,
+    "rds_gp3_postgres_single": 0.115,
+    "s3_put_request": 5e-06,
+    "s3_get_request": 4e-07,
+    "s3_standard_gb_month": [
+     [
+      51200.0,
+      0.023
+     ],
+     [
+      512000.0,
+      0.022
+     ],
+     [
+      null,
+      0.021
+     ]
+    ],
+    "alb_hour": 0.0225,
+    "alb_lcu_hour": 0.008,
+    "internet_egress_gb": [
+     [
+      10240.0,
+      0.09
+     ],
+     [
+      51200.0,
+      0.085
+     ],
+     [
+      153600.0,
+      0.07
+     ],
+     [
+      null,
+      0.05
+     ]
+    ],
+    "public_ipv4_hour": 0.005
+   },
+   "ec2": {
+    "t3.micro": {
+     "hourly": 0.0104,
+     "vcpu": 2,
+     "memory_gib": 1.0,
+     "arch": "x86_64"
+    },
+    "t3.small": {
+     "hourly": 0.0208,
+     "vcpu": 2,
+     "memory_gib": 2.0,
+     "arch": "x86_64"
+    },
+    "t3.medium": {
+     "hourly": 0.0416,
+     "vcpu": 2,
+     "memory_gib": 4.0,
+     "arch": "x86_64"
+    },
+    "t3.large": {
+     "hourly": 0.0832,
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "arch": "x86_64"
+    },
+    "t4g.micro": {
+     "hourly": 0.0084,
+     "vcpu": 2,
+     "memory_gib": 1.0,
+     "arch": "arm64"
+    },
+    "t4g.small": {
+     "hourly": 0.0168,
+     "vcpu": 2,
+     "memory_gib": 2.0,
+     "arch": "arm64"
+    },
+    "t4g.medium": {
+     "hourly": 0.0336,
+     "vcpu": 2,
+     "memory_gib": 4.0,
+     "arch": "arm64"
+    },
+    "t4g.large": {
+     "hourly": 0.0672,
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "arch": "arm64"
+    },
+    "m7i.large": {
+     "hourly": 0.1008,
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "arch": "x86_64"
+    },
+    "m7i.xlarge": {
+     "hourly": 0.2016,
+     "vcpu": 4,
+     "memory_gib": 16.0,
+     "arch": "x86_64"
+    },
+    "m7g.large": {
+     "hourly": 0.0816,
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "arch": "arm64"
+    },
+    "m7g.xlarge": {
+     "hourly": 0.1632,
+     "vcpu": 4,
+     "memory_gib": 16.0,
+     "arch": "arm64"
+    },
+    "c7g.large": {
+     "hourly": 0.0725,
+     "vcpu": 2,
+     "memory_gib": 4.0,
+     "arch": "arm64"
+    },
+    "c7g.xlarge": {
+     "hourly": 0.145,
+     "vcpu": 4,
+     "memory_gib": 8.0,
+     "arch": "arm64"
+    },
+    "r7g.large": {
+     "hourly": 0.1071,
+     "vcpu": 2,
+     "memory_gib": 16.0,
+     "arch": "arm64"
+    },
+    "r7g.xlarge": {
+     "hourly": 0.2142,
+     "vcpu": 4,
+     "memory_gib": 32.0,
+     "arch": "arm64"
+    }
+   },
+   "rds": {
+    "db.t4g.micro": {
+     "vcpu": 2,
+     "memory_gib": 1.0,
+     "postgres_single": 0.016,
+     "mysql_multi": 0.032,
+     "postgres_multi": 0.032,
+     "mysql_single": 0.016
+    },
+    "db.t4g.small": {
+     "vcpu": 2,
+     "memory_gib": 2.0,
+     "postgres_multi": 0.065,
+     "mysql_multi": 0.065,
+     "postgres_single": 0.032,
+     "mysql_single": 0.032
+    },
+    "db.t4g.medium": {
+     "vcpu": 2,
+     "memory_gib": 4.0,
+     "mysql_multi": 0.129,
+     "postgres_single": 0.065,
+     "postgres_multi": 0.129,
+     "mysql_single": 0.065
+    },
+    "db.t4g.large": {
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "postgres_single": 0.129,
+     "mysql_multi": 0.258,
+     "mysql_single": 0.129,
+     "postgres_multi": 0.258
+    },
+    "db.m7g.large": {
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "mysql_single": 0.168,
+     "postgres_single": 0.168,
+     "mysql_multi": 0.337,
+     "postgres_multi": 0.337
+    },
+    "db.m7g.xlarge": {
+     "vcpu": 4,
+     "memory_gib": 16.0,
+     "mysql_multi": 0.674,
+     "postgres_multi": 0.674,
+     "postgres_single": 0.337,
+     "mysql_single": 0.337
+    },
+    "db.r7g.large": {
+     "vcpu": 2,
+     "memory_gib": 16.0,
+     "postgres_single": 0.239,
+     "mysql_single": 0.239,
+     "mysql_multi": 0.478,
+     "postgres_multi": 0.478
+    },
+    "db.r7g.xlarge": {
+     "vcpu": 4,
+     "memory_gib": 32.0,
+     "postgres_single": 0.478,
+     "mysql_single": 0.478,
+     "postgres_multi": 0.956,
+     "mysql_multi": 0.956
+    }
+   }
+  },
+  "eu-west-1": {
+   "label": "Europe (Ireland)",
+   "rates": {
+    "nat_gb": 0.048,
+    "nat_hour": 0.048,
+    "ebs_gp3_gb_month": 0.088,
+    "rds_gp3_mysql_multi": 0.254,
+    "rds_gp3_postgres_multi": 0.254,
+    "rds_gp3_mysql_single": 0.127,
+    "rds_gp3_postgres_single": 0.127,
+    "s3_put_request": 5e-06,
+    "s3_get_request": 4e-07,
+    "s3_standard_gb_month": [
+     [
+      51200.0,
+      0.023
+     ],
+     [
+      512000.0,
+      0.022
+     ],
+     [
+      null,
+      0.021
+     ]
+    ],
+    "alb_hour": 0.0252,
+    "alb_lcu_hour": 0.008,
+    "internet_egress_gb": [
+     [
+      10240.0,
+      0.09
+     ],
+     [
+      51200.0,
+      0.085
+     ],
+     [
+      153600.0,
+      0.07
+     ],
+     [
+      null,
+      0.05
+     ]
+    ],
+    "public_ipv4_hour": 0.005
+   },
+   "ec2": {
+    "t3.micro": {
+     "hourly": 0.0114,
+     "vcpu": 2,
+     "memory_gib": 1.0,
+     "arch": "x86_64"
+    },
+    "t3.small": {
+     "hourly": 0.0228,
+     "vcpu": 2,
+     "memory_gib": 2.0,
+     "arch": "x86_64"
+    },
+    "t3.medium": {
+     "hourly": 0.0456,
+     "vcpu": 2,
+     "memory_gib": 4.0,
+     "arch": "x86_64"
+    },
+    "t3.large": {
+     "hourly": 0.0912,
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "arch": "x86_64"
+    },
+    "t4g.micro": {
+     "hourly": 0.0092,
+     "vcpu": 2,
+     "memory_gib": 1.0,
+     "arch": "arm64"
+    },
+    "t4g.small": {
+     "hourly": 0.0184,
+     "vcpu": 2,
+     "memory_gib": 2.0,
+     "arch": "arm64"
+    },
+    "t4g.medium": {
+     "hourly": 0.0368,
+     "vcpu": 2,
+     "memory_gib": 4.0,
+     "arch": "arm64"
+    },
+    "t4g.large": {
+     "hourly": 0.0736,
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "arch": "arm64"
+    },
+    "m7i.large": {
+     "hourly": 0.11235,
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "arch": "x86_64"
+    },
+    "m7i.xlarge": {
+     "hourly": 0.2247,
+     "vcpu": 4,
+     "memory_gib": 16.0,
+     "arch": "x86_64"
+    },
+    "m7g.large": {
+     "hourly": 0.091,
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "arch": "arm64"
+    },
+    "m7g.xlarge": {
+     "hourly": 0.1819,
+     "vcpu": 4,
+     "memory_gib": 16.0,
+     "arch": "arm64"
+    },
+    "c7g.large": {
+     "hourly": 0.0775,
+     "vcpu": 2,
+     "memory_gib": 4.0,
+     "arch": "arm64"
+    },
+    "c7g.xlarge": {
+     "hourly": 0.155,
+     "vcpu": 4,
+     "memory_gib": 8.0,
+     "arch": "arm64"
+    },
+    "r7g.large": {
+     "hourly": 0.1199,
+     "vcpu": 2,
+     "memory_gib": 16.0,
+     "arch": "arm64"
+    },
+    "r7g.xlarge": {
+     "hourly": 0.2397,
+     "vcpu": 4,
+     "memory_gib": 32.0,
+     "arch": "arm64"
+    }
+   },
+   "rds": {
+    "db.t4g.micro": {
+     "vcpu": 2,
+     "memory_gib": 1.0,
+     "mysql_multi": 0.035,
+     "mysql_single": 0.017,
+     "postgres_multi": 0.035,
+     "postgres_single": 0.017
+    },
+    "db.t4g.small": {
+     "vcpu": 2,
+     "memory_gib": 2.0,
+     "postgres_single": 0.035,
+     "postgres_multi": 0.069,
+     "mysql_single": 0.035,
+     "mysql_multi": 0.069
+    },
+    "db.t4g.medium": {
+     "vcpu": 2,
+     "memory_gib": 4.0,
+     "postgres_single": 0.069,
+     "mysql_multi": 0.138,
+     "postgres_multi": 0.138,
+     "mysql_single": 0.069
+    },
+    "db.t4g.large": {
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "postgres_multi": 0.277,
+     "mysql_multi": 0.277,
+     "mysql_single": 0.138,
+     "postgres_single": 0.138
+    },
+    "db.m7g.large": {
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "mysql_single": 0.186,
+     "mysql_multi": 0.372,
+     "postgres_multi": 0.372,
+     "postgres_single": 0.186
+    },
+    "db.m7g.xlarge": {
+     "vcpu": 4,
+     "memory_gib": 16.0,
+     "postgres_single": 0.372,
+     "postgres_multi": 0.745,
+     "mysql_multi": 0.745,
+     "mysql_single": 0.372
+    },
+    "db.r7g.large": {
+     "vcpu": 2,
+     "memory_gib": 16.0,
+     "postgres_single": 0.268,
+     "postgres_multi": 0.536,
+     "mysql_multi": 0.536,
+     "mysql_single": 0.268
+    },
+    "db.r7g.xlarge": {
+     "vcpu": 4,
+     "memory_gib": 32.0,
+     "postgres_single": 0.536,
+     "mysql_multi": 1.071,
+     "mysql_single": 0.536,
+     "postgres_multi": 1.071
+    }
+   }
+  },
+  "ap-south-1": {
+   "label": "Asia Pacific (Mumbai)",
+   "rates": {
+    "ebs_gp3_gb_month": 0.0912,
+    "nat_hour": 0.056,
+    "nat_gb": 0.056,
+    "rds_gp3_postgres_single": 0.131,
+    "rds_gp3_mysql_multi": 0.262,
+    "rds_gp3_mysql_single": 0.131,
+    "rds_gp3_postgres_multi": 0.262,
+    "s3_get_request": 4e-07,
+    "s3_put_request": 5e-06,
+    "s3_standard_gb_month": [
+     [
+      51200.0,
+      0.025
+     ],
+     [
+      512000.0,
+      0.024
+     ],
+     [
+      null,
+      0.023
+     ]
+    ],
+    "alb_lcu_hour": 0.008,
+    "alb_hour": 0.0239,
+    "internet_egress_gb": [
+     [
+      10240.0,
+      0.1093
+     ],
+     [
+      51200.0,
+      0.085
+     ],
+     [
+      153600.0,
+      0.082
+     ],
+     [
+      null,
+      0.08
+     ]
+    ],
+    "public_ipv4_hour": 0.005
+   },
+   "ec2": {
+    "t3.micro": {
+     "hourly": 0.0112,
+     "vcpu": 2,
+     "memory_gib": 1.0,
+     "arch": "x86_64"
+    },
+    "t3.small": {
+     "hourly": 0.0224,
+     "vcpu": 2,
+     "memory_gib": 2.0,
+     "arch": "x86_64"
+    },
+    "t3.medium": {
+     "hourly": 0.0448,
+     "vcpu": 2,
+     "memory_gib": 4.0,
+     "arch": "x86_64"
+    },
+    "t3.large": {
+     "hourly": 0.0896,
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "arch": "x86_64"
+    },
+    "t4g.micro": {
+     "hourly": 0.0056,
+     "vcpu": 2,
+     "memory_gib": 1.0,
+     "arch": "arm64"
+    },
+    "t4g.small": {
+     "hourly": 0.0112,
+     "vcpu": 2,
+     "memory_gib": 2.0,
+     "arch": "arm64"
+    },
+    "t4g.medium": {
+     "hourly": 0.0224,
+     "vcpu": 2,
+     "memory_gib": 4.0,
+     "arch": "arm64"
+    },
+    "t4g.large": {
+     "hourly": 0.0448,
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "arch": "arm64"
+    },
+    "m7i.large": {
+     "hourly": 0.10605,
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "arch": "x86_64"
+    },
+    "m7i.xlarge": {
+     "hourly": 0.2121,
+     "vcpu": 4,
+     "memory_gib": 16.0,
+     "arch": "x86_64"
+    },
+    "m7g.large": {
+     "hourly": 0.0583,
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "arch": "arm64"
+    },
+    "m7g.xlarge": {
+     "hourly": 0.1166,
+     "vcpu": 4,
+     "memory_gib": 16.0,
+     "arch": "arm64"
+    },
+    "c7g.large": {
+     "hourly": 0.0491,
+     "vcpu": 2,
+     "memory_gib": 4.0,
+     "arch": "arm64"
+    },
+    "c7g.xlarge": {
+     "hourly": 0.0982,
+     "vcpu": 4,
+     "memory_gib": 8.0,
+     "arch": "arm64"
+    },
+    "r7g.large": {
+     "hourly": 0.0751,
+     "vcpu": 2,
+     "memory_gib": 16.0,
+     "arch": "arm64"
+    },
+    "r7g.xlarge": {
+     "hourly": 0.1502,
+     "vcpu": 4,
+     "memory_gib": 32.0,
+     "arch": "arm64"
+    }
+   },
+   "rds": {
+    "db.t4g.micro": {
+     "vcpu": 2,
+     "memory_gib": 1.0,
+     "postgres_multi": 0.042,
+     "mysql_single": 0.021,
+     "postgres_single": 0.021,
+     "mysql_multi": 0.042
+    },
+    "db.t4g.small": {
+     "vcpu": 2,
+     "memory_gib": 2.0,
+     "postgres_multi": 0.084,
+     "mysql_multi": 0.084,
+     "postgres_single": 0.042,
+     "mysql_single": 0.042
+    },
+    "db.t4g.medium": {
+     "vcpu": 2,
+     "memory_gib": 4.0,
+     "postgres_single": 0.084,
+     "mysql_multi": 0.167,
+     "mysql_single": 0.084,
+     "postgres_multi": 0.167
+    },
+    "db.t4g.large": {
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "mysql_multi": 0.334,
+     "postgres_multi": 0.334,
+     "postgres_single": 0.167,
+     "mysql_single": 0.167
+    },
+    "db.m7g.large": {
+     "vcpu": 2,
+     "memory_gib": 8.0,
+     "postgres_single": 0.24,
+     "mysql_multi": 0.479,
+     "postgres_multi": 0.479,
+     "mysql_single": 0.239
+    },
+    "db.m7g.xlarge": {
+     "vcpu": 4,
+     "memory_gib": 16.0,
+     "mysql_single": 0.479,
+     "postgres_multi": 0.958,
+     "mysql_multi": 0.958,
+     "postgres_single": 0.479
+    },
+    "db.r7g.large": {
+     "vcpu": 2,
+     "memory_gib": 16.0,
+     "mysql_multi": 0.544,
+     "postgres_multi": 0.544,
+     "mysql_single": 0.272,
+     "postgres_single": 0.272
+    },
+    "db.r7g.xlarge": {
+     "vcpu": 4,
+     "memory_gib": 32.0,
+     "mysql_single": 0.544,
+     "mysql_multi": 1.088,
+     "postgres_single": 0.544,
+     "postgres_multi": 1.088
+    }
+   }
+  }
+ }
+}

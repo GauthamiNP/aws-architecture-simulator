@@ -1,0 +1,86 @@
+{
+ "regions": ["us-east-1", "eu-west-1", "ap-south-1"],
+ "zones": ["a", "b", "c"],
+ "connections": [
+  ["internet", "alb"], ["internet", "ec2"], ["internet", "rds"], ["internet", "s3"],
+  ["alb", "ec2"], ["ec2", "ec2"], ["ec2", "alb"], ["ec2", "rds"], ["ec2", "s3"]
+ ],
+ "types": {
+  "internet": {"label": "Internet", "blurb": "Public users", "parents": [null], "fields": []},
+  "vpc": {
+   "label": "VPC", "blurb": "Private network", "parents": [null],
+   "fields": [
+    {"key": "cidr", "label": "CIDR block", "type": "cidr", "default": "10.0.0.0/16"},
+    {"key": "internet_gateway", "label": "Internet gateway", "type": "bool", "default": true},
+    {"key": "s3_endpoint", "label": "S3 gateway endpoint", "type": "bool", "default": false, "help": "Free. Keeps S3 traffic off the NAT gateway."},
+    {"key": "flow_logs", "label": "Flow logs", "type": "bool", "default": false, "help": "Log storage is not included in the estimate."}
+   ]
+  },
+  "subnet": {
+   "label": "Subnet", "blurb": "One zone of a VPC", "parents": ["vpc"],
+   "fields": [
+    {"key": "cidr", "label": "CIDR block", "type": "cidr", "default": "10.0.0.0/24"},
+    {"key": "az", "label": "Availability zone", "type": "select", "options": ["a", "b", "c"], "default": "a"},
+    {"key": "public", "label": "Public subnet", "type": "bool", "default": false, "help": "Routes 0.0.0.0/0 to the internet gateway."},
+    {"key": "nat", "label": "Outbound via NAT", "type": "node", "of": "nat", "default": "", "when": {"public": false}, "help": "Lets private resources start connections to the internet."}
+   ]
+  },
+  "nat": {"label": "NAT gateway", "blurb": "Outbound for private subnets", "parents": ["subnet"], "fields": []},
+  "alb": {
+   "label": "Load balancer", "blurb": "Application Load Balancer", "parents": ["vpc"],
+   "fields": [
+    {"key": "internal", "label": "Internal only", "type": "bool", "default": false},
+    {"key": "subnets", "label": "Subnets", "type": "nodes", "of": "subnet", "default": [], "help": "Pick at least two, in different zones."},
+    {"key": "https", "label": "HTTPS listener", "type": "bool", "default": true, "help": "Needs an ACM certificate when you deploy."},
+    {"key": "http_redirect", "label": "Redirect HTTP to HTTPS", "type": "bool", "default": true, "when": {"https": true}},
+    {"key": "drop_invalid_headers", "label": "Drop invalid headers", "type": "bool", "default": true},
+    {"key": "deletion_protection", "label": "Deletion protection", "type": "bool", "default": false},
+    {"key": "processed_gb", "label": "Data processed", "type": "number", "unit": "GB/month", "default": 100, "min": 0, "max": 10000000},
+    {"key": "egress_gb", "label": "Data out to internet", "type": "number", "unit": "GB/month", "default": 80, "min": 0, "max": 10000000},
+    {"key": "ingress", "label": "Security group: inbound", "type": "rules", "default": [{"from": 443, "to": 443, "source": "0.0.0.0/0"}, {"from": 80, "to": 80, "source": "0.0.0.0/0"}]}
+   ]
+  },
+  "ec2": {
+   "label": "EC2", "blurb": "Virtual servers", "parents": ["subnet"],
+   "fields": [
+    {"key": "instance_type", "label": "Instance type", "type": "select", "options": "ec2", "default": "t3.micro"},
+    {"key": "count", "label": "Instances", "type": "int", "default": 1, "min": 1, "max": 50},
+    {"key": "hours", "label": "Running time", "type": "number", "unit": "hours/month", "default": 730, "min": 0, "max": 744},
+    {"key": "volume_gb", "label": "Root volume (gp3)", "type": "int", "unit": "GB each", "default": 20, "min": 8, "max": 16384},
+    {"key": "encrypted", "label": "Encrypt volume", "type": "bool", "default": true},
+    {"key": "public_ip", "label": "Public IPv4 address", "type": "bool", "default": false},
+    {"key": "imdsv2", "label": "Require IMDSv2", "type": "bool", "default": true, "help": "Session tokens for instance metadata. Blocks a common credential theft path."},
+    {"key": "egress_gb", "label": "Data out to internet", "type": "number", "unit": "GB/month", "default": 0, "min": 0, "max": 10000000, "help": "Traffic these servers send directly or through NAT. Replies through a load balancer are counted there."},
+    {"key": "ingress", "label": "Security group: inbound", "type": "rules", "default": []}
+   ]
+  },
+  "rds": {
+   "label": "RDS", "blurb": "Managed database", "parents": ["vpc"],
+   "fields": [
+    {"key": "engine", "label": "Engine", "type": "select", "options": ["postgres", "mysql"], "default": "postgres"},
+    {"key": "instance_class", "label": "Instance class", "type": "select", "options": "rds", "default": "db.t4g.micro"},
+    {"key": "subnets", "label": "Subnet group", "type": "nodes", "of": "subnet", "default": [], "help": "AWS needs two zones here, even for a Single-AZ database."},
+    {"key": "multi_az", "label": "Multi-AZ standby", "type": "bool", "default": false},
+    {"key": "storage_gb", "label": "Storage (gp3)", "type": "int", "unit": "GB", "default": 20, "min": 20, "max": 65536},
+    {"key": "encrypted", "label": "Encrypt storage", "type": "bool", "default": true},
+    {"key": "publicly_accessible", "label": "Publicly accessible", "type": "bool", "default": false},
+    {"key": "backup_days", "label": "Backup retention", "type": "int", "unit": "days", "default": 7, "min": 0, "max": 35},
+    {"key": "deletion_protection", "label": "Deletion protection", "type": "bool", "default": true},
+    {"key": "ingress", "label": "Security group: inbound", "type": "rules", "default": []}
+   ]
+  },
+  "s3": {
+   "label": "S3 bucket", "blurb": "Object storage", "parents": [null],
+   "fields": [
+    {"key": "storage_gb", "label": "Stored data (Standard)", "type": "number", "unit": "GB", "default": 50, "min": 0, "max": 100000000},
+    {"key": "put_requests", "label": "Write requests", "type": "int", "unit": "per month", "default": 10000, "min": 0, "max": 100000000000},
+    {"key": "get_requests", "label": "Read requests", "type": "int", "unit": "per month", "default": 100000, "min": 0, "max": 100000000000},
+    {"key": "egress_gb", "label": "Data out to internet", "type": "number", "unit": "GB/month", "default": 0, "min": 0, "max": 10000000},
+    {"key": "block_public_access", "label": "Block public access", "type": "bool", "default": true},
+    {"key": "public_read", "label": "Public read policy", "type": "bool", "default": false},
+    {"key": "versioning", "label": "Versioning", "type": "bool", "default": true, "help": "Old versions are billed as extra storage. The estimate uses the stored data above."},
+    {"key": "tls_only", "label": "Require HTTPS", "type": "bool", "default": true}
+   ]
+  }
+ }
+}
