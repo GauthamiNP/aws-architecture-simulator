@@ -50,7 +50,7 @@ function verdict({ a, b, monthly_delta: delta }: Comparison): string {
   if (a.score === null || b.score === null) return `${cost}.`;
   if (a.score === b.score) return `${cost}, and both score ${a.score} on security.`;
   const better = a.score > b.score ? a : b;
-  return `${cost}. ${better.name} is the safer of the two, with grade ${better.grade} against ${(better === a ? b : a).grade}.`;
+  return `${cost}. ${better.name} scores higher on security, ${better.score} against ${(better === a ? b : a).score} out of 100.`;
 }
 
 export function Compare() {
